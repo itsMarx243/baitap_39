@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bài tập T8 - Tạo bảng cửu chương</title>
+</head>
+<body>
+  <h3>Bài tập T8: Bảng cửu chương</h3>
+  <div id="multiplicationTable"></div>
+
+  <script>
+    const number = 7;
+    const tableDiv = document.getElementById("multiplicationTable");
+
+    let htmlContent = `<h4>Bảng cửu chương ${number}</h4>`;
+
+    for (let i = 1; i <= 10; i++) {
+      const product = number * i;
+      htmlContent += `<p>${number} &times; ${i} = <strong>${product}</strong></p>`;
+    }
+
+    tableDiv.innerHTML = htmlContent;
+  </script>
+</body>
+</html>

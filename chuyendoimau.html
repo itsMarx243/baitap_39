@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập TK8 - Chuyển đổi màu Hex sang RGB</title>
+</head>
+<body>
+  <h3>Bài tập TK8: Chuyển đổi Hex sang RGB</h3>
+  <input type="text" id="hexInput" value="#FF0000" placeholder="#FF0000" />
+  <button id="convertBtn" type="button">Chuyển đổi</button>
+  <p id="rgbOutput"></p>
+  <div id="colorPreview" style="width: 80px; height: 40px; border: 1px solid #cbd5e1;"></div>
+
+  <script>
+    function hexToRgb(hex) {
+      if (typeof hex !== "string") return null;
+
+      // Xóa dấu # ở đầu nếu có và chuẩn hóa chữ hoa
+      let cleanHex = hex.trim().replace(/^#/, "");
+
+      // Hỗ trợ dạng rút gọn 3 ký tự (ví dụ: f00 -> ff0000)
+      if (/^[0-9a-fA-F]{3}$/.test(cleanHex)) {
+        cleanHex = cleanHex
+          .split("")
+          .map((ch) => ch + ch)
+          .join("");
+      }
+
+      // Kiểm tra đúng 6 ký tự hệ thập lục phân
+      if (!/^[0-9a-fA-F]{6}$/.test(cleanHex)) {
+        return null;
+      }
+
+      const r = parseInt(cleanHex.slice(0, 2), 16);
+      const g = parseInt(cleanHex.slice(2, 4), 16);
+      const b = parseInt(cleanHex.slice(4, 6), 16);
+
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    const hexInput = document.getElementById("hexInput");
+    const convertBtn = document.getElementById("convertBtn");
+    const rgbOutput = document.getElementById("rgbOutput");
+    const colorPreview = document.getElementById("colorPreview");
+
+    function updateResult() {
+      const rgb = hexToRgb(hexInput.value);
+      if (!rgb) {
+        rgbOutput.textContent = "Mã Hex không hợp lệ (ví dụ: #FF0000 hoặc #00FF00).";
+        return;
+      }
+      rgbOutput.textContent = `Kết quả: ${rgb}`;
+      colorPreview.style.backgroundColor = rgb;
+    }
+
+    updateResult();
+    convertBtn.addEventListener("click", updateResult);
+  </script>
+</body>
+</html>

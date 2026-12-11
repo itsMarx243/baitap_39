@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập TK6 - Số nguyên tố từ 1 đến 100</title>
+</head>
+<body>
+  <h3>Bài tập TK6: Số nguyên tố từ 1 đến 100</h3>
+  <p id="primeCount"></p>
+  <div id="primeList"></div>
+
+  <script>
+    const primes = [];
+
+    // Vòng lặp for duyệt các số từ 2 đến 100 (1 không phải số nguyên tố)
+    for (let n = 2; n <= 100; n++) {
+      let divisor = 2;
+      let isPrime = true;
+
+      // Vòng lặp while kiểm tra ước đến căn bậc hai của n
+      while (divisor * divisor <= n) {
+        if (n % divisor === 0) {
+          isPrime = false;
+          break;
+        }
+        divisor++;
+      }
+
+      if (isPrime) {
+        primes.push(n);
+      }
+    }
+
+    document.getElementById("primeCount").textContent =
+      `Tìm thấy ${primes.length} số nguyên tố từ 1 đến 100:`;
+    document.getElementById("primeList").textContent = primes.join(", ");
+  </script>
+</body>
+</html>

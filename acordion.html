@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập TK5 - Accordion đơn giản</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .accordion-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .accordion-header {
+      width: 100%;
+      padding: 16px 20px;
+      background: #ffffff;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-header:hover {
+      background: #f1f5f9;
+    }
+
+    .accordion-icon {
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 20px;
+    }
+
+    .accordion-body {
+      padding-bottom: 18px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Trạng thái mở khi toggle class "open" */
+    .accordion-item.open .accordion-content {
+      max-height: 300px;
+      padding-top: 4px;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+  <h3>Bài tập TK5: Accordion đơn giản</h3>
+
+  <div class="accordion-item" id="accordionItem">
+    <button class="accordion-header" type="button" id="accordionBtn">
+      <span>Câu hỏi thường gặp: Accordion hoạt động thế nào?</span>
+      <span class="accordion-icon">▾</span>
+    </button>
+    <div class="accordion-content" id="accordionContent">
+      <div class="accordion-body">
+        Khi bấm vào tiêu đề, JavaScript gọi <code>classList.toggle("open")</code>.
+        Thuộc tính <code>max-height</code> chuyển từ <code>0</code> sang giá trị lớn hơn
+        chiều cao thật của nội dung kèm <code>transition</code> giúp phần nội dung trượt
+        xuống hoặc thu gọn mượt mà.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const accordionItem = document.getElementById("accordionItem");
+    const accordionBtn = document.getElementById("accordionBtn");
+
+    accordionBtn.addEventListener("click", () => {
+      accordionItem.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trang chủ | Bài tập HTML</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:#f5f7fb;color:#172033}
+header{background:linear-gradient(130deg,#111827,#334155);color:white;padding:52px 22px 42px}
+.wrap{max-width:1050px;margin:auto}.eyebrow{color:#93c5fd;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+h1{font-size:clamp(28px,5vw,44px);margin:10px 0}header p{color:#cbd5e1;max-width:620px;line-height:1.65}
+main{max-width:1050px;margin:32px auto;padding:0 22px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+input{padding:13px 15px;border:1px solid #dbe2ea;border-radius:12px;font:inherit;width:min(100%,360px);background:white}
+.count{color:#64748b;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:flex;align-items:center;gap:14px;padding:20px;background:white;border:1px solid #e5eaf1;border-radius:16px;text-decoration:none;color:inherit;box-shadow:0 5px 18px #0f172a08;transition:.18s}
+.card:hover{transform:translateY(-3px);border-color:#93c5fd;box-shadow:0 12px 28px #0f172a12}
+.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#eff6ff;color:#2563eb;font-weight:800;font-size:18px;flex-shrink:0}
+h3{margin:0 0 5px;font-size:17px}.card p{margin:0;color:#718096;font-size:13px}.arrow{margin-left:auto;color:#94a3b8;font-size:20px}
+footer{text-align:center;padding:35px 15px;color:#94a3b8;font-size:13px}.empty{display:none;color:#64748b;padding:30px}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Bộ sưu tập bài tập</div><h1>Trang chủ bài tập HTML</h1>
+<p>Tổng hợp các bài thực hành JavaScript và giao diện web. Chọn một mục để mở trực tiếp trang bài tập tương ứng.</p></div></header>
+<main><div class="toolbar"><input id="search" type="search" placeholder="Tìm bài tập hoặc tên file..." aria-label="Tìm bài tập"><span class="count" id="count">8 bài tập</span></div>
+<div class="grid" id="grid"><a class="card" href="acordion.html" target="_blank" rel="noopener">
+<div class="icon">{ }</div><div><h3>Accordion</h3><p>acordion.html</p></div><span class="arrow">↗</span></a>
+<a class="card" href="chanle.html" target="_blank" rel="noopener">
+<div class="icon">{ }</div><div><h3>Kiểm tra chẵn/lẻ</h3><p>chanle.html</p></div><span class="arrow">↗</span></a>
+<a class="card" href="chuoingaunhien.html" target="_blank" rel="noopener">
+<div class="icon">{ }</div><div><h3>Tạo chuỗi ngẫu nhiên</h3><p>chuoingaunhien.html</p></div><span class="arrow">↗</span></a>
+<a class="card" href="chuyendoimau.html" target="_blank" rel="noopener">
+<div class="icon">{ }</div><div><h3>Chuyển Hex sang RGB</h3><p>chuyendoimau.html</p></div><span class="arrow">↗</span></a>
+<a class="card" href="cuuchuong.html" target="_blank" rel="noopener">
+<div class="icon">{ }</div><div><h3>Bảng cửu chương</h3><p>cuuchuong.html</p></div><span class="arrow">↗</span></a>
+<a class="card" href="tabview.html" target="_blank" rel="noopener">
+<div class="icon">{ }</div><div><h3>Tab View</h3><p>tabview.html</p></div><span class="arrow">↗</span></a>
+<a class="card" href="tinhtong.html" target="_blank" rel="noopener">
+<div class="icon">{ }</div><div><h3>Tính tổng mảng</h3><p>tinhtong.html</p></div><span class="arrow">↗</span></a>
+<a class="card" href="vonglap.html" target="_blank" rel="noopener">
+<div class="icon">{ }</div><div><h3>Số nguyên tố 1–100</h3><p>vonglap.html</p></div><span class="arrow">↗</span></a></div><p class="empty" id="empty">Không tìm thấy bài tập phù hợp.</p></main>
+<footer>Trang tổng hợp • Mở file trong cùng thư mục để sử dụng liên kết</footer>
+<script>
+const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.card')],count=document.querySelector('#count'),empty=document.querySelector('#empty');
+search.addEventListener('input',()=>{let n=0;cards.forEach(c=>{const show=c.textContent.toLowerCase().includes(search.value.toLowerCase());c.style.display=show?'flex':'none';if(show)n++});count.textContent=n+' bài tập';empty.style.display=n?'none':'block';});
+</script></body></html>

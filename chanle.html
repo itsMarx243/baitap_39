@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bài tập T6 - Kiểm tra số chẵn/lẻ</title>
+</head>
+<body>
+  <h3>Kiểm tra số chẵn / lẻ</h3>
+  <input type="number" id="numInput" placeholder="Nhập số nguyên..." step="1" />
+  <button id="checkBtn" type="button">Kiểm tra</button>
+  <p id="result"></p>
+
+  <script>
+    const inputEl = document.getElementById("numInput");
+    const btnEl = document.getElementById("checkBtn");
+    const resultEl = document.getElementById("result");
+
+    function checkEvenOdd(value) {
+      const trimmed = String(value).trim();
+      if (trimmed === "") {
+        return { ok: false, message: "Vui lòng nhập một số nguyên." };
+      }
+
+      const num = Number(trimmed);
+      if (!Number.isInteger(num)) {
+        return { ok: false, message: "Giá trị phải là một số nguyên hợp lệ." };
+      }
+
+      return num % 2 === 0
+        ? { ok: true, message: `${num} là số CHẴN.` }
+        : { ok: true, message: `${num} là số LẺ.` };
+    }
+
+    btnEl.addEventListener("click", () => {
+      const res = checkEvenOdd(inputEl.value);
+      resultEl.textContent = res.message;
+      resultEl.style.color = res.ok ? "#0f766e" : "#dc2626";
+    });
+  </script>
+</body>
+</html>

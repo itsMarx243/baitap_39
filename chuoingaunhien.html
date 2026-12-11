@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập TK7 - Tạo chuỗi mật khẩu ngẫu nhiên</title>
+</head>
+<body>
+  <h3>Bài tập TK7: Tạo mật khẩu ngẫu nhiên (8 ký tự)</h3>
+  <button id="generateBtn" type="button">Tạo mật khẩu</button>
+  <p id="passwordOutput"></p>
+
+  <script>
+    function generatePassword(length = 8) {
+      const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+      let password = "";
+
+      for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        password += chars[randomIndex];
+      }
+
+      return password;
+    }
+
+    const generateBtn = document.getElementById("generateBtn");
+    const passwordOutput = document.getElementById("passwordOutput");
+
+    function renderPassword() {
+      const newPassword = generatePassword(8);
+      passwordOutput.textContent = `Mật khẩu mới: ${newPassword}`;
+    }
+
+    renderPassword();
+    generateBtn.addEventListener("click", renderPassword);
+  </script>
+</body>
+</html>

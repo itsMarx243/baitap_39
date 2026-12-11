@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bài tập T7 - Tính tổng mảng</title>
+</head>
+<body>
+  <h3>Bài tập T7: Tính tổng mảng</h3>
+  <p id="arrayInfo"></p>
+  <p id="sumResult"></p>
+
+  <script>
+    const numbers = [1, 5, 10, 2];
+
+    // Cách 1: Dùng Array.prototype.reduce() với giá trị khởi tạo là 0
+    const total = numbers.reduce((accumulator, current) => accumulator + current, 0);
+
+    document.getElementById("arrayInfo").textContent =
+      `Mảng số: [${numbers.join(", ")}]`;
+    document.getElementById("sumResult").textContent =
+      `Tổng các phần tử: ${total}`;
+  </script>
+</body>
+</html>

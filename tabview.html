@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập TK4 - Tạo Tab View</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px 8px 0 0;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .tab-panel {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0 8px 8px 8px;
+      padding: 20px;
+      margin-top: 12px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h3>Bài tập TK4: Tab View (3 Tab)</h3>
+
+  <div class="tab-buttons" role="tablist">
+    <button class="tab-btn active" type="button" data-tab="tab-1">Tab 1: Tổng quan</button>
+    <button class="tab-btn" type="button" data-tab="tab-2">Tab 2: Tính năng</button>
+    <button class="tab-btn" type="button" data-tab="tab-3">Tab 3: Hướng dẫn</button>
+  </div>
+
+  <div id="tab-1" class="tab-panel active">
+    <h4>Nội dung Tab 1</h4>
+    <p>Đây là nội dung của Tab 1. Các nội dung của Tab 2 và Tab 3 đang được ẩn.</p>
+  </div>
+
+  <div id="tab-2" class="tab-panel">
+    <h4>Nội dung Tab 2</h4>
+    <p>Đây là nội dung của Tab 2. Chỉ khối này hiển thị khi bạn chọn nút Tab 2.</p>
+  </div>
+
+  <div id="tab-3" class="tab-panel">
+    <h4>Nội dung Tab 3</h4>
+    <p>Đây là nội dung của Tab 3. Dữ liệu chuyển đổi trực tiếp bằng class <code>active</code>.</p>
+  </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tab;
+
+        tabButtons.forEach((item) => item.classList.remove("active"));
+        tabPanels.forEach((panel) => panel.classList.remove("active"));
+
+        btn.classList.add("active");
+        const activePanel = document.getElementById(targetId);
+        if (activePanel) {
+          activePanel.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
